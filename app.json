@@ -1,24 +1,44 @@
 {
   "expo": {
-    "name": "georeport-field",
+    "name": "GeoReport Field",
     "slug": "georeport-field",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
+      "package": "com.equipo.georeportfield",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0F243E"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "GeoReport necesita acceso a tus fotos para adjuntar evidencias.",
+          "cameraPermission": "GeoReport necesita acceso a la cámara para capturar evidencias en campo."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "GeoReport usa tu ubicación GPS para georreferenciar cada reporte."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "735b38ee-7fda-4304-b33f-08a803eee96e"
+      }
     }
   }
 }
